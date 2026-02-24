@@ -69,14 +69,14 @@ function App() {
     setRepoUrls((prev) => ({ ...prev, [jobId]: value }));
   };
 
-  // Normaliza URL: quita espacios, .git y slash final
+ 
   const normalizeRepoUrl = (url) =>
     String(url || "")
       .trim()
       .replace(/\.git$/i, "")
       .replace(/\/+$/, "");
 
-  // Valida que sea URL de repo (no perfil)
+  
   const isGithubRepoUrl = (url) =>
     /^https:\/\/github\.com\/[^/]+\/[^/]+$/.test(url);
 
@@ -103,7 +103,7 @@ function App() {
       return;
     }
 
-    // Importante: incluir applicationId por si el backend lo valida internamente
+
     if (!candidate?.uuid || !candidate?.candidateId || !candidate?.applicationId) {
       setStatusByJob((prev) => ({
         ...prev,
@@ -123,7 +123,7 @@ function App() {
           uuid: candidate.uuid,
           candidateId: candidate.candidateId,
           applicationId: candidate.applicationId,
-          jobId: jobId, // sin String() por validación estricta posible
+          jobId: jobId, 
           repoUrl,
         }),
       });
